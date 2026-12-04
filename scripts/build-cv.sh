@@ -28,6 +28,6 @@ else
   out="$root/cv.pdf"
 fi
 
-"$browser" --headless=new --disable-gpu --no-pdf-header-footer \
+"$browser" --headless=new --disable-gpu --no-pdf-header-footer --force-prefers-reduced-motion \
   --virtual-time-budget=8000 --print-to-pdf="$out" "$page"
 echo "cv.pdf written"
