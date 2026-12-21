@@ -43,41 +43,33 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <canvas class="ikat" data-ikat="fade" aria-hidden="true"></canvas>
-        <div class="wrap hero-grid">
+      <section class="hero" id="top" data-scene="caae" aria-labelledby="hero-title">
+        <div class="scenes" aria-hidden="true">
+          <video class="scene is-on" data-scene="caae" data-tone="dark" data-src="assets/hero/caae" muted playsinline preload="none"></video>
+          <video class="scene" data-scene="endo" data-tone="light" data-src="assets/hero/endo" muted playsinline preload="none"></video>
+          <video class="scene" data-scene="vippi" data-tone="dark" data-src="assets/hero/vippi" muted playsinline preload="none"></video>
+        </div>
+        <div class="wrap hero-in">
           <div class="hero-copy">
-            <p class="hero-role">Full-stack разработчик · Next.js, TypeScript, React Native, ИИ-агенты</p>
-            <h1 id="hero-title">Делаю сайты, CRM, приложения и&nbsp;ИИ-ассистентов, которыми пользуются каждый день.</h1>
-            <p class="lead">Платформа креативного агентства с&nbsp;голосовым ИИ-ассистентом, сайты с&nbsp;живыми трёхмерными сценами, киноплатформа с&nbsp;Android-приложением, сайт сервисного центра и&nbsp;его CRM на&nbsp;10&nbsp;ролей. Проектирую данные и&nbsp;API, собираю интерфейс, выкладываю и&nbsp;поддерживаю.</p>
-            <p class="hero-place">Ташкент. Ищу работу full-stack или frontend разработчиком в&nbsp;команде, удалённо или в&nbsp;офисе.</p>
+            <h1 id="hero-title">Делаю сайты, CRM и&nbsp;умных ассистентов</h1>
+            <p class="lead">Full-stack разработчик из&nbsp;Ташкента. Проектирую, собираю интерфейс, запускаю и&nbsp;поддерживаю. Ищу работу в&nbsp;команде, удалённо или в&nbsp;офисе.</p>
             <div class="actions">
               <a class="btn btn-main" href="https://t.me/amespoalplugins" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
               <a class="btn btn-line" href="cv.pdf" download="CV_Oleg_Full-stack.pdf">Скачать CV (PDF)</a>
             </div>
             <p class="print-only print-contact">Олег Павлов &nbsp;|&nbsp; Email: ratme011@gmail.com &nbsp;|&nbsp; Telegram: t.me/amespoalplugins &nbsp;|&nbsp; GitHub: github.com/sty-alt &nbsp;|&nbsp; Сайт: sty-alt.github.io</p>
           </div>
-          <div class="log" aria-labelledby="log-title">
-            <h2 id="log-title">Что вышло за последние недели</h2>
-            <ol>
-              <li><time datetime="2026-12-21">21 декабря</time><span>Центр эндокринологии: новый сайт с&nbsp;молекулой из&nbsp;частиц, больше 150&nbsp;страниц</span></li>
-              <li><time datetime="2026-12-21">21 декабря</time><span>Vayvoo Kidzz: демо детского магазина с&nbsp;заказом в&nbsp;Telegram</span></li>
-              <li><time datetime="2026-12-19">19 декабря</time><span>vippi.uz: SEO, разметка для ИИ-поиска и&nbsp;блог на&nbsp;двух языках</span></li>
-              <li><time datetime="2026-12-18">18 декабря</time><span>CAAE: сайт ассоциации врачей с&nbsp;живой сценой на&nbsp;WebGL</span></li>
-              <li><time datetime="2026-12-17">17 декабря</time><span>VIPPI: бот, который приносит заявки из&nbsp;рекламы Meta в&nbsp;Telegram</span></li>
-              <li><time datetime="2026-12-04">4 декабря</time><span>VIPPI: живой голосовой звонок с&nbsp;Jarvis, ответ примерно за&nbsp;секунду</span></li>
-              <li><time datetime="2026-12-02">2 декабря</time><span>VIPPI: MCP-сервер — ИИ-агенты работают с&nbsp;CRM с&nbsp;правами сотрудника</span></li>
-            </ol>
+          <div class="scene-bar">
+            <div class="scene-tabs" role="group" aria-label="Сцены из моих сайтов">
+              <button type="button" class="scene-tab" data-scene="caae" aria-pressed="true"><b>CAAE</b><span>ассоциация врачей</span></button>
+              <button type="button" class="scene-tab" data-scene="endo" aria-pressed="false"><b>Центр эндокринологии</b><span>медицинский сайт</span></button>
+              <button type="button" class="scene-tab" data-scene="vippi" aria-pressed="false"><b>vippi.uz</b><span>сайт агентства</span></button>
+            </div>
+            <a class="scene-more" href="#new">Смотреть работы</a>
+            <button type="button" class="scene-pause" aria-label="Остановить движение"></button>
           </div>
         </div>
       </section>
-
-      <div class="wrap stage-zone">
-        <figure class="stage" id="stage">
-          <img class="stage-desktop" src="assets/kadvarium.webp" alt="Главная страница Kadvarium: фильм дня, поиск, вход и Premium" width="1400" height="788" />
-          <img class="stage-phone" src="assets/kadvarium-mobile.webp" alt="Kadvarium на телефоне: главная и нижняя панель с разделами" width="720" height="1558" />
-        </figure>
-      </div>
 
       <section class="live wrap" aria-label="Работает сейчас">
         <p>Открыто и работает прямо сейчас:</p>
@@ -339,7 +331,8 @@
 
           <article class="case case-wide" data-tone="cobalt">
             <div class="case-media" data-tilt>
-              <img src="assets/kadvarium-quests.webp" alt="Kadvarium: ежедневные квесты, прогресс дня в XP и уровень зрителя" width="1400" height="788" loading="lazy" />
+              <img src="assets/kadvarium.webp" alt="Главная страница Kadvarium: фильм дня, поиск, вход и Premium" width="1400" height="788" loading="lazy" />
+              <img class="case-media-second" src="assets/kadvarium-quests.webp" alt="Kadvarium: ежедневные квесты, прогресс дня в XP и уровень зрителя" width="1400" height="788" loading="lazy" />
             </div>
             <div class="case-body">
               <p class="case-meta">Собственный продукт: киноплатформа, сайт и Android-приложение</p>

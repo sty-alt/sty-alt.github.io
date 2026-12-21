@@ -64,6 +64,56 @@ const initTilt = (box) => {
 };
 if (finePointer && !reducedMotion) document.querySelectorAll('[data-tilt]').forEach(initTilt);
 
+/* Первый экран: сцены из работ сменяют друг друга */
+const hero = document.getElementById('top');
+const scenes = [...hero.querySelectorAll('.scene')];
+const sceneTabs = [...hero.querySelectorAll('.scene-tab')];
+const scenePause = hero.querySelector('.scene-pause');
+const sceneSuffix = window.matchMedia('(max-width: 860px)').matches ? '-m' : '';
+let sceneHeld = reducedMotion;
+let heroVisible = true;
+const loadScene = (video) => {
+  if (!video.poster) video.poster = `${video.dataset.src}${sceneSuffix}.webp`;
+};
+const currentScene = () => scenes.find((video) => video.classList.contains('is-on'));
+const runScene = () => {
+  const video = currentScene();
+  if (sceneHeld || !heroVisible) { video.pause(); return; }
+  if (!video.src) video.src = `${video.dataset.src}${sceneSuffix}.mp4`;
+  video.play().catch(() => {});
+};
+const setScene = (name) => {
+  scenes.forEach((video) => {
+    const on = video.dataset.scene === name;
+    if (on) { loadScene(video); if (video.src) video.currentTime = 0; }
+    else video.pause();
+    video.classList.toggle('is-on', on);
+  });
+  sceneTabs.forEach((tab) => {
+    tab.setAttribute('aria-pressed', String(tab.dataset.scene === name));
+    tab.style.setProperty('--p', 0);
+  });
+  hero.dataset.scene = name;
+  header.classList.toggle('on-light', currentScene().dataset.tone === 'light');
+  runScene();
+};
+const syncPause = () => {
+  scenePause.classList.toggle('is-held', sceneHeld);
+  scenePause.setAttribute('aria-label', sceneHeld ? 'Запустить движение' : 'Остановить движение');
+};
+scenes.forEach((video, i) => {
+  video.addEventListener('timeupdate', () => {
+    if (video.duration) sceneTabs[i].style.setProperty('--p', video.currentTime / video.duration);
+  });
+  video.addEventListener('ended', () => setScene(scenes[(i + 1) % scenes.length].dataset.scene));
+});
+sceneTabs.forEach((tab) => tab.addEventListener('click', () => setScene(tab.dataset.scene)));
+scenePause.addEventListener('click', () => { sceneHeld = !sceneHeld; syncPause(); runScene(); });
+new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; runScene(); }).observe(hero);
+syncPause();
+setScene(scenes[0].dataset.scene);
+window.addEventListener('load', () => scenes.forEach(loadScene));
+
 /* Видео новых работ: играют только на экране, кнопка ставит на паузу */
 const videos = document.querySelectorAll('.show-video video');
 const playVideo = (video) => video.play().catch(() => {});
@@ -155,15 +205,7 @@ const initMotion = () => {
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from(words, { yPercent: 115, duration: 1.1, stagger: 0.055 })
     .from('.hero-copy > :not(h1):not(.print-only)', { y: 22, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.45)
-    .from('.log', { y: 36, autoAlpha: 0, duration: 1 }, 0.55);
-
-  gsap.from('#stage', {
-    rotateX: 24,
-    scale: 0.9,
-    y: 70,
-    ease: 'none',
-    scrollTrigger: { trigger: '.stage-zone', start: 'top 100%', end: 'top 30%', scrub: 0.6 },
-  });
+    .from('.scene-bar', { autoAlpha: 0, duration: 0.8 }, 0.7);
 
   gsap.utils.toArray('.case-media, .show-media').forEach((media) => {
     gsap.from(media, {
@@ -175,7 +217,7 @@ const initMotion = () => {
 
   window.addEventListener('beforeprint', () => {
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    gsap.set('#stage, .case-media, .show-media, .hero-copy > *, .log', { clearProps: 'all' });
+    gsap.set('.case-media, .show-media, .hero-copy > *, .scene-bar', { clearProps: 'all' });
   });
 };
 initMotion();
