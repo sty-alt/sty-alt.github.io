@@ -522,3 +522,11 @@ section[id] { scroll-margin-top: 84px; }
   .site-header.on-light:not(.is-solid) #site-nav a { color: #fff; }
   .numbers dl { gap: 24px; }
 }
+
+/* Nexoda4TEAM: широкий показ без телефона */
+.show[data-work="nexoda"] { --panel: linear-gradient(150deg, #a9b8ff 0%, #5a5ff0 45%, #1c1a5e 100%); --accent: #5a5ff0; }
+@media screen and (min-width: 861px) {
+  .show-wide .show-media { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .show-wide .show-video { grid-column: 1 / -1; }
+}
+.show-wide .show-video video { aspect-ratio: 1280 / 718; }
