@@ -64,6 +64,71 @@ const initTilt = (box) => {
 };
 if (finePointer && !reducedMotion) document.querySelectorAll('[data-tilt]').forEach(initTilt);
 
+/* Видео новых работ: играют только на экране, кнопка ставит на паузу */
+const videos = document.querySelectorAll('.show-video video');
+const playVideo = (video) => video.play().catch(() => {});
+videos.forEach((video) => {
+  const btn = video.nextElementSibling;
+  const sync = () => {
+    btn.classList.toggle('is-playing', !video.paused);
+    btn.setAttribute('aria-label', video.paused ? 'Запустить видео' : 'Остановить видео');
+  };
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  btn.addEventListener('click', () => {
+    video.dataset.held = video.paused ? '' : '1';
+    if (video.paused) playVideo(video);
+    else video.pause();
+  });
+});
+if ('IntersectionObserver' in window && !reducedMotion) {
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) target.pause();
+      else if (!target.dataset.held) playVideo(target);
+    });
+  }, { threshold: 0.35 });
+  videos.forEach((video) => watcher.observe(video));
+}
+
+/* Просмотр картинок крупно: стрелки, клавиши, свайп */
+const viewer = document.getElementById('viewer');
+const viewerImg = document.getElementById('viewer-img');
+let shots = [];
+let shotIndex = 0;
+const showShot = (index) => {
+  shotIndex = (index + shots.length) % shots.length;
+  const shot = shots[shotIndex];
+  viewerImg.src = shot.dataset.full;
+  viewerImg.alt = shot.dataset.cap;
+  document.getElementById('viewer-cap').textContent = shot.dataset.cap;
+  document.getElementById('viewer-count').textContent = `${shotIndex + 1} из ${shots.length}`;
+};
+document.querySelectorAll('.shot').forEach((shot) => {
+  shot.addEventListener('click', () => {
+    shots = [...shot.closest('.show-media').querySelectorAll('.shot')];
+    showShot(shots.indexOf(shot));
+    viewer.showModal();
+  });
+});
+viewer.querySelector('.viewer-prev').addEventListener('click', () => showShot(shotIndex - 1));
+viewer.querySelector('.viewer-next').addEventListener('click', () => showShot(shotIndex + 1));
+viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', (event) => {
+  if (event.target === viewer) viewer.close();
+});
+viewer.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') showShot(shotIndex - 1);
+  if (event.key === 'ArrowRight') showShot(shotIndex + 1);
+});
+let touchX = null;
+viewer.addEventListener('touchstart', (event) => { touchX = event.changedTouches[0].clientX; }, { passive: true });
+viewer.addEventListener('touchend', (event) => {
+  const dx = event.changedTouches[0].clientX - touchX;
+  if (touchX !== null && Math.abs(dx) > 50) showShot(shotIndex + (dx < 0 ? 1 : -1));
+  touchX = null;
+});
+
 /* Заголовок по словам: каждое слово выезжает из-под своей строки */
 const splitWords = (el) => {
   const words = el.textContent.split(' ');
@@ -100,7 +165,7 @@ const initMotion = () => {
     scrollTrigger: { trigger: '.stage-zone', start: 'top 100%', end: 'top 30%', scrub: 0.6 },
   });
 
-  gsap.utils.toArray('.case-media').forEach((media) => {
+  gsap.utils.toArray('.case-media, .show-media').forEach((media) => {
     gsap.from(media, {
       clipPath: 'inset(12% 8% 12% 8% round 28px)',
       ease: 'none',
@@ -110,7 +175,7 @@ const initMotion = () => {
 
   window.addEventListener('beforeprint', () => {
     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    gsap.set('#stage, .case-media, .hero-copy > *, .log', { clearProps: 'all' });
+    gsap.set('#stage, .case-media, .show-media, .hero-copy > *, .log', { clearProps: 'all' });
   });
 };
 initMotion();
