@@ -19,14 +19,17 @@ document.addEventListener('keydown', (event) => {
 });
 
 /* Шапка: прозрачная над узором, плотная после прокрутки */
-const syncHeader = () => header.classList.toggle('is-solid', window.scrollY > 24);
-window.addEventListener('scroll', syncHeader, { passive: true });
-syncHeader();
+/* Метка вверху страницы вместо чтения scrollY: чтение на каждом шаге прокрутки пересчитывает стили */
+const topMark = document.createElement('i');
+topMark.className = 'top-mark';
+topMark.setAttribute('aria-hidden', 'true');
+document.body.prepend(topMark);
+new IntersectionObserver(([entry]) => header.classList.toggle('is-solid', !entry.isIntersecting)).observe(topMark);
 
 /* Фильтр списка работ */
 const chips = document.querySelectorAll('.chip');
 const works = document.querySelectorAll('#work-list li');
-works.forEach((item, i) => { item.style.viewTransitionName = `work-${i}`; });
+const nameWorks = (on) => works.forEach((item, i) => { item.style.viewTransitionName = on ? `work-${i}` : ''; });
 
 const applyFilter = (filter) => {
   works.forEach((item) => {
@@ -38,8 +41,10 @@ chips.forEach((chip) => {
   chip.addEventListener('click', () => {
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     const run = () => applyFilter(chip.dataset.filter);
-    if (document.startViewTransition && !reducedMotion) document.startViewTransition(run);
-    else run();
+    if (document.startViewTransition && !reducedMotion) {
+      nameWorks(true);
+      document.startViewTransition(run).finished.finally(() => nameWorks(false));
+    } else run();
   });
 });
 
@@ -48,21 +53,52 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 /* Наклон скриншотов за курсором */
 const initTilt = (box) => {
+  let rect = null;
+  let frame = 0;
+  let point = null;
+  const paint = () => {
+    frame = 0;
+    if (!rect) return;
+    box.style.setProperty('--ry', `${(((point.x - rect.left) / rect.width - 0.5) * 7).toFixed(2)}deg`);
+    box.style.setProperty('--rx', `${(-((point.y - rect.top) / rect.height - 0.5) * 6).toFixed(2)}deg`);
+  };
   box.addEventListener('pointermove', (event) => {
-    const rect = box.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
-    box.classList.add('is-tilting');
-    box.style.setProperty('--ry', `${(px * 7).toFixed(2)}deg`);
-    box.style.setProperty('--rx', `${(-py * 6).toFixed(2)}deg`);
+    if (!rect) {
+      rect = box.getBoundingClientRect();
+      box.classList.add('is-tilting');
+      window.addEventListener('scroll', reset, { passive: true, once: true });
+    }
+    point = { x: event.clientX, y: event.clientY };
+    if (!frame) frame = requestAnimationFrame(paint);
   });
-  box.addEventListener('pointerleave', () => {
+  const reset = () => {
+    if (!rect) return;
+    rect = null;
     box.classList.remove('is-tilting');
     box.style.setProperty('--ry', '0deg');
     box.style.setProperty('--rx', '0deg');
-  });
+  };
+  box.addEventListener('pointerleave', reset);
 };
 if (finePointer && !reducedMotion) document.querySelectorAll('[data-tilt]').forEach(initTilt);
+
+/* Живые схемы двигаются, только пока их видно */
+const vizWatcher = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => target.classList.toggle('is-seen', isIntersecting));
+});
+document.querySelectorAll('.viz').forEach((viz) => vizWatcher.observe(viz));
+
+/* Переход по ссылке внутри страницы: на время прокрутки считаем все блоки точно, иначе промахнёмся */
+const root = document.documentElement;
+let jumpTimer = 0;
+const endJump = () => { clearTimeout(jumpTimer); root.classList.remove('is-jumping'); };
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('a[href^="#"]')) return;
+  root.classList.add('is-jumping');
+  clearTimeout(jumpTimer);
+  jumpTimer = setTimeout(endJump, 2500);
+  window.addEventListener('scrollend', endJump, { once: true });
+});
 
 /* Первый экран: сцены из работ сменяют друг друга */
 const hero = document.getElementById('top');
@@ -82,6 +118,12 @@ const runScene = () => {
   if (!video.src) video.src = `${video.dataset.src}${sceneSuffix}.mp4`;
   video.play().catch(() => {});
 };
+/* Следующая сцена грузится заранее, чтобы смена шла без паузы */
+const warmScene = (video) => {
+  if (video.src || sceneHeld) return;
+  video.preload = 'auto';
+  video.src = `${video.dataset.src}${sceneSuffix}.mp4`;
+};
 const setScene = (name) => {
   scenes.forEach((video) => {
     const on = video.dataset.scene === name;
@@ -91,6 +133,7 @@ const setScene = (name) => {
   });
   sceneTabs.forEach((tab) => {
     tab.setAttribute('aria-pressed', String(tab.dataset.scene === name));
+    tab.classList.remove('is-moving');
     tab.style.setProperty('--p', 0);
   });
   hero.dataset.scene = name;
@@ -103,7 +146,11 @@ const syncPause = () => {
 };
 scenes.forEach((video, i) => {
   video.addEventListener('timeupdate', () => {
-    if (video.duration) sceneTabs[i].style.setProperty('--p', video.currentTime / video.duration);
+    if (!video.duration || !video.classList.contains('is-on')) return;
+    const part = video.currentTime / video.duration;
+    if (part > 0.01) sceneTabs[i].classList.add('is-moving');
+    sceneTabs[i].style.setProperty('--p', part);
+    if (part > 0.4) warmScene(scenes[(i + 1) % scenes.length]);
   });
   video.addEventListener('ended', () => setScene(scenes[(i + 1) % scenes.length].dataset.scene));
 });
@@ -127,17 +174,36 @@ videos.forEach((video) => {
   video.addEventListener('pause', sync);
   btn.addEventListener('click', () => {
     video.dataset.held = video.paused ? '' : '1';
-    if (video.paused) playVideo(video);
+    if (video.paused) { video.dataset.asked = '1'; playVideo(video); }
     else video.pause();
   });
 });
+/* Играет одно видео, самое заметное на экране. Соседнее грузится заранее,
+   а те, что промелькнули при быстрой прокрутке, не грузятся совсем. */
 if ('IntersectionObserver' in window && !reducedMotion) {
+  const seen = new Map();
+  let timer = 0;
+  const settle = () => {
+    timer = 0;
+    const [best] = [...seen].filter(([video, part]) => part >= 0.35 && !video.dataset.held).sort((x, y) => y[1] - x[1])[0] || [];
+    videos.forEach((video) => { if (video !== best && !video.paused && !video.dataset.asked) video.pause(); });
+    if (!best) return;
+    if (best.paused) playVideo(best);
+    const next = videos[[...videos].indexOf(best) + 1];
+    if (next && next.preload === 'none' && !navigator.connection?.saveData) {
+      const warm = () => { next.preload = 'auto'; };
+      if (best.readyState > 3) warm();
+      else best.addEventListener('canplaythrough', warm, { once: true });
+    }
+  };
   const watcher = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) target.pause();
-      else if (!target.dataset.held) playVideo(target);
+    entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+      seen.set(target, isIntersecting ? intersectionRatio : 0);
+      if (!isIntersecting) { delete target.dataset.asked; target.pause(); }
     });
-  }, { threshold: 0.35 });
+    clearTimeout(timer);
+    timer = setTimeout(settle, 140);
+  }, { threshold: [0, 0.35, 0.7, 1] });
   videos.forEach((video) => watcher.observe(video));
 }
 
@@ -190,34 +256,11 @@ const splitWords = (el) => {
     outer.className = 'w';
     outer.setAttribute('aria-hidden', 'true');
     inner.textContent = word;
+    inner.style.setProperty('--i', i);
     outer.append(inner);
     el.append(outer, i < words.length - 1 ? ' ' : '');
     return inner;
   });
 };
 
-const initMotion = () => {
-  const { gsap, ScrollTrigger } = window;
-  if (!gsap || !ScrollTrigger || reducedMotion || window.matchMedia('print').matches) return;
-  gsap.registerPlugin(ScrollTrigger);
-
-  const words = splitWords(document.getElementById('hero-title'));
-  gsap.timeline({ defaults: { ease: 'expo.out' } })
-    .from(words, { yPercent: 115, duration: 1.1, stagger: 0.055 })
-    .from('.hero-copy > :not(h1):not(.print-only)', { y: 22, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.45)
-    .from('.scene-bar', { autoAlpha: 0, duration: 0.8 }, 0.7);
-
-  gsap.utils.toArray('.case-media, .show-media').forEach((media) => {
-    gsap.from(media, {
-      clipPath: 'inset(12% 8% 12% 8% round 28px)',
-      ease: 'none',
-      scrollTrigger: { trigger: media, start: 'top 95%', end: 'top 45%', scrub: 0.5 },
-    });
-  });
-
-  window.addEventListener('beforeprint', () => {
-    ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    gsap.set('.case-media, .show-media, .hero-copy > *, .scene-bar', { clearProps: 'all' });
-  });
-};
-initMotion();
+if (!reducedMotion && !window.matchMedia('print').matches) splitWords(document.getElementById('hero-title'));

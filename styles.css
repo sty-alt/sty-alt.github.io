@@ -1,3 +1,9 @@
+/* Шрифты лежат рядом с сайтом: Onest и Unbounded, лицензия OFL */
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(assets/fonts/onest-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(assets/fonts/onest-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(assets/fonts/unbounded-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(assets/fonts/unbounded-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   /* Самаркандская глазурь и нити иката */
   --night: #0a1030;
@@ -44,7 +50,7 @@ section[id] { scroll-margin-top: 84px; }
 
 /* Header */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 20; color: var(--white); border-bottom: 1px solid transparent; transition: background .3s, border-color .3s; }
-.site-header.is-solid { background: rgba(10, 16, 48, .82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom-color: var(--night-line); }
+.site-header.is-solid { background: rgba(10, 16, 48, .96); border-bottom-color: var(--night-line); }
 .site-header :focus-visible { outline-color: var(--saffron); }
 .header-inner { height: var(--header-h); display: flex; align-items: center; gap: 32px; }
 .identity { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; font-weight: 600; line-height: 1.15; }
@@ -72,7 +78,7 @@ section[id] { scroll-margin-top: 84px; }
 .ikat { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s; }
 .ikat.is-live { opacity: 1; }
 .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
-.hero h1 .w > span { display: inline-block; will-change: transform; }
+.hero h1 .w > span { display: inline-block; }
 
 /* Live strip */
 .live { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 40px 0 88px; }
@@ -100,7 +106,7 @@ section[id] { scroll-margin-top: 84px; }
 .case-wide .case-body > .stack, .case-wide .case-body > .links { grid-column: 1; }
 .case-media { position: relative; padding: clamp(16px, 3.2vw, 44px); border-radius: var(--radius-lg); background: var(--tone); perspective: 1100px; }
 .case-wide .case-media { padding: clamp(16px, 4.5vw, 64px) clamp(16px, 7vw, 110px); }
-.case-media img { border-radius: var(--radius-sm); box-shadow: 0 26px 50px -22px rgba(10, 16, 48, .65); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease-out); will-change: transform; }
+.case-media img { border-radius: var(--radius-sm); box-shadow: 0 26px 50px -22px rgba(10, 16, 48, .65); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s var(--ease-out); }
 .case-media.is-tilting img { transition-duration: .12s; }
 .case-media .case-media-second { width: 58%; margin: -20% 0 0 auto; position: relative; }
 .case-meta { color: var(--muted); font-size: 15px; }
@@ -202,7 +208,7 @@ section[id] { scroll-margin-top: 84px; }
   #site-nav { display: none; position: absolute; top: var(--header-h); left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px 16px 16px; background: var(--night); border-bottom: 1px solid var(--night-line); }
   #site-nav.open { display: flex; }
   #site-nav a { padding: 12px 0; font-size: 17px; color: var(--white); }
-  .site-header { background: rgba(10, 16, 48, .82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+  .site-header { background: rgba(10, 16, 48, .96); }
   .site-header:has(#site-nav.open) { background: var(--night); }
   .live { padding-bottom: 64px; }
   .case, .contact-inner { grid-template-columns: 1fr; gap: 26px; }
@@ -390,7 +396,7 @@ section[id] { scroll-margin-top: 84px; }
 .show-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, .94fr); grid-template-rows: auto auto; gap: 14px; padding: clamp(14px, 2.4vw, 30px); border-radius: var(--radius-lg); background: var(--panel); }
 .show-video { position: relative; grid-column: 1 / span 3; grid-row: 1; border-radius: var(--radius-md); overflow: hidden; background: var(--night); box-shadow: 0 26px 50px -26px rgba(10, 16, 48, .6); }
 .show-video video { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 674; object-fit: cover; }
-.vid-btn { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(10, 16, 48, .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.vid-btn { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(10, 16, 48, .82); }
 .vid-btn::before { content: ''; position: absolute; left: 17px; top: 14px; border-left: 13px solid var(--white); border-block: 8px solid transparent; }
 .vid-btn.is-playing::before { left: 16px; top: 15px; width: 4px; height: 14px; border: solid var(--white); border-width: 0 4px; }
 .shots { display: contents; }
@@ -498,6 +504,7 @@ section[id] { scroll-margin-top: 84px; }
   .scene-tab { position: relative; padding: 14px 0 4px; border: 0; background: none; text-align: left; line-height: 1.3; color: var(--soft); }
   .scene-tab::before, .scene-tab::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--rule); }
   .scene-tab::after { background: var(--fg); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; opacity: 0; }
+  .scene-tab[aria-pressed="true"].is-moving::after { transition: transform .3s linear; }
   .scene-tab[aria-pressed="true"]::after { opacity: 1; }
   .scene-tab b { display: block; font-size: 15.5px; font-weight: 600; }
   .scene-tab span { font-size: 14px; }
@@ -543,3 +550,20 @@ section[id] { scroll-margin-top: 84px; }
   .show-wide .show-video { grid-column: 1 / -1; }
 }
 .show-wide .show-video video { aspect-ratio: 1280 / 718; }
+
+/* Плавность: движение только через transform и opacity, дальние блоки не рисуются */
+.top-mark { position: absolute; top: 0; left: 0; width: 1px; height: 24px; pointer-events: none; }
+@media screen {
+  .show, .cases > .case { content-visibility: auto; contain-intrinsic-size: auto 1240px; }
+  .is-jumping .show, .is-jumping .cases > .case { content-visibility: visible; }
+  .viz:not(.is-seen) *, .viz:not(.is-seen) *::before { animation-play-state: paused !important; }
+  .viewer:not([open]) { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero h1 .w > span { animation: word-up 1s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 55ms) backwards; }
+  .hero-copy > :not(h1):not(.print-only) { animation: soft-in .8s var(--ease-out) .45s backwards; }
+  .hero-copy > .actions { animation-delay: .53s; }
+  .scene-bar { animation: soft-in .8s var(--ease-out) .7s backwards; }
+}
+@keyframes word-up { from { transform: translateY(115%); } }
+@keyframes soft-in { from { opacity: 0; transform: translateY(18px); } }
