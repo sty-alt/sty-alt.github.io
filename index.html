@@ -7,7 +7,7 @@
     <title>Олег Павлов — сайты, CRM, приложения и ИИ-ассистенты</title>
     <meta name="description" content="Олег — full-stack разработчик из Ташкента. Платформа агентства VIPPI с голосовым ИИ-ассистентом, сайты с 3D-сценами и CRM для бизнеса, киноплатформа Kadvarium с Android-приложением и голосовыми залами, Telegram-боты, десктоп на Electron и Java-плагины." />
     <meta property="og:title" content="Олег Павлов — сайты, CRM, приложения и ИИ-ассистенты" />
-    <meta property="og:description" content="Платформа агентства VIPPI и ИИ-ассистент Jarvis, Kadvarium с мобильным приложением, Leon Service и его CRM, «Согласовано», Кадра и ещё 20 проектов: живые ссылки, скриншоты и исходный код." />
+    <meta property="og:description" content="Платформа агентства VIPPI и ИИ-ассистент Jarvis, Kadvarium с мобильным приложением, Leon Service и его CRM, «Согласовано», Кадра и ещё 30 проектов: живые ссылки, скриншоты и исходный код." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sty-alt.github.io/" />
     <meta property="og:image" content="https://sty-alt.github.io/assets/kadvarium.webp" />
@@ -43,11 +43,11 @@
     </header>
 
     <main id="main">
-      <section class="hero" id="top" data-scene="caae" aria-labelledby="hero-title">
+      <section class="hero" id="top" data-scene="electronix" aria-labelledby="hero-title">
         <div class="scenes" aria-hidden="true">
-          <video class="scene is-on" data-scene="caae" data-tone="dark" data-src="assets/hero/caae" muted playsinline preload="none"></video>
+          <video class="scene is-on" data-scene="electronix" data-tone="dark" data-src="assets/hero/electronix" muted playsinline preload="none"></video>
+          <video class="scene" data-scene="hunters" data-tone="dark" data-src="assets/hero/hunters" muted playsinline preload="none"></video>
           <video class="scene" data-scene="endo" data-tone="light" data-src="assets/hero/endo" muted playsinline preload="none"></video>
-          <video class="scene" data-scene="vippi" data-tone="dark" data-src="assets/hero/vippi" muted playsinline preload="none"></video>
         </div>
         <div class="wrap hero-in">
           <div class="hero-copy">
@@ -61,9 +61,9 @@
           </div>
           <div class="scene-bar">
             <div class="scene-tabs" role="group" aria-label="Сцены из моих сайтов">
-              <button type="button" class="scene-tab" data-scene="caae" aria-pressed="true"><b>CAAE</b><span>ассоциация врачей</span></button>
+              <button type="button" class="scene-tab" data-scene="electronix" aria-pressed="true"><b>Electronix</b><span>техника в рассрочку</span></button>
+              <button type="button" class="scene-tab" data-scene="hunters" aria-pressed="false"><b>Hunter’s</b><span>мясные снеки</span></button>
               <button type="button" class="scene-tab" data-scene="endo" aria-pressed="false"><b>Центр эндокринологии</b><span>медицинский сайт</span></button>
-              <button type="button" class="scene-tab" data-scene="vippi" aria-pressed="false"><b>vippi.uz</b><span>сайт агентства</span></button>
             </div>
             <a class="scene-more" href="#new">Смотреть работы</a>
             <button type="button" class="scene-pause" aria-label="Остановить движение"></button>
@@ -78,6 +78,8 @@
           <li><a href="https://leonservice.uz/" target="_blank" rel="noopener noreferrer">leonservice.uz</a></li>
           <li><a href="https://leoncrm.uz/" target="_blank" rel="noopener noreferrer">leoncrm.uz</a></li>
           <li><a href="https://vippi.uz/" target="_blank" rel="noopener noreferrer">vippi.uz</a></li>
+          <li><a href="https://stepspremium.uz/" target="_blank" rel="noopener noreferrer">stepspremium.uz</a></li>
+          <li><a href="https://eksportchi.eksportchi.workers.dev/ru/" target="_blank" rel="noopener noreferrer">Eksportchi</a></li>
         </ul>
       </section>
 
@@ -85,7 +87,7 @@
         <dl>
           <div><dt>5&nbsp;лет</dt><dd>пишу код, с&nbsp;2021&nbsp;года</dd></div>
           <div><dt>4</dt><dd>продукта работают в&nbsp;продакшене</dd></div>
-          <div><dt>25+</dt><dd>сайтов, ботов и&nbsp;приложений</dd></div>
+          <div><dt>35+</dt><dd>сайтов, ботов и&nbsp;приложений</dd></div>
           <div><dt>240+</dt><dd>автотестов в&nbsp;моих проектах</dd></div>
         </dl>
       </section>
@@ -94,9 +96,201 @@
         <div class="fresh-head">
           <h2 id="new-title" class="section-title">Новые работы</h2>
           <p>Декабрь 2026. Видео записаны с&nbsp;самих сайтов, картинки открываются крупно.</p>
+          <nav class="fresh-nav" aria-label="Перейти к работе"><a class="chip" href="#w-hunters">Hunter’s</a><a class="chip" href="#w-electronix">Electronix</a><a class="chip" href="#w-moxay">By Moxay</a><a class="chip" href="#w-eksportchi">Eksportchi</a><a class="chip" href="#w-salqin">«Салкин»</a><a class="chip" href="#w-endo">Центр эндокринологии</a><a class="chip" href="#w-caae">CAAE</a><a class="chip" href="#w-steps">Steps</a><a class="chip" href="#w-vayvoo">Vayvoo Kidzz</a><a class="chip" href="#w-vippi">vippi.uz</a></nav>
         </div>
 
-        <article class="show" data-work="caae">
+        <article class="show" id="w-hunters" data-work="hunters">
+          <div class="show-media">
+            <div class="show-video">
+              <video src="assets/new/hunters.mp4" poster="assets/new/hunters.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Сайт Hunter’s: камера влетает в окошко пачки, на кухню, потом сменяются вкусы и собирается коробка"></video>
+              <button type="button" class="vid-btn" aria-label="Запустить видео"></button>
+            </div>
+            <div class="shots">
+              <button type="button" class="shot shot-phone" data-full="assets/new/hunters-phone.webp" data-cap="Hunter’s на телефоне" aria-label="Открыть: Hunter’s на телефоне"><img src="assets/new/hunters-phone.webp" alt="Hunter’s на телефоне" width="585" height="1266" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/hunters-hot.webp" data-cap="Вкусы: пачка поворачивается, меняется цвет и специи" aria-label="Открыть: Вкусы: пачка поворачивается, меняется цвет и специи"><img src="assets/new/hunters-hot-s.webp" alt="Вкусы: пачка поворачивается, меняется цвет и специи" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/hunters-box.webp" data-cap="Сборщик коробки, заказ уходит в Telegram" aria-label="Открыть: Сборщик коробки, заказ уходит в Telegram"><img src="assets/new/hunters-box-s.webp" alt="Сборщик коробки, заказ уходит в Telegram" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/hunters-protein.webp" data-cap="Сколько в пачке белка: двенадцать полосок из двадцати" aria-label="Открыть: Сколько в пачке белка: двенадцать полосок из двадцати"><img src="assets/new/hunters-protein-s.webp" alt="Сколько в пачке белка: двенадцать полосок из двадцати" width="640" height="400" loading="lazy" /><span class="shot-more" aria-hidden="true">ещё 2</span></button>
+              <button type="button" class="shot shot-extra" data-full="assets/new/hunters-spices.webp" data-cap="Кухня: съёмка идёт за прокруткой" aria-label="Открыть: Кухня: съёмка идёт за прокруткой"><img src="assets/new/hunters-spices-s.webp" alt="Кухня: съёмка идёт за прокруткой" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot shot-extra" data-full="assets/new/hunters-label.webp" data-cap="Состав и вес прямо на пачке" aria-label="Открыть: Состав и вес прямо на пачке"><img src="assets/new/hunters-label-s.webp" alt="Состав и вес прямо на пачке" width="640" height="400" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="show-body">
+            <div>
+              <p class="case-meta">Клиентский проект: мясные снеки, Ташкент. Сайт на согласовании</p>
+              <h3>Hunter’s: камера влетает в&nbsp;окошко пачки</h3>
+              <p class="show-text">У пачки есть прозрачное окошко, с&nbsp;него всё и&nbsp;начинается. Листаете, и&nbsp;камера пролетает внутрь, на&nbsp;кухню клиента, где мясо режут, приправляют и&nbsp;сушат. Дальше четыре вкуса, белок наглядно, полосками, и&nbsp;коробка, которую собираете сами.</p>
+              <p class="stack">JavaScript, three.js, WebGL, Blender</p>
+            </div>
+            <ul class="facts">
+              <li>3D-пачки с&nbsp;настоящими этикетками клиента, без&nbsp;картинок от&nbsp;ИИ</li>
+              <li>Съёмка с&nbsp;кухни листается вместе со&nbsp;страницей</li>
+              <li>Сборщик коробки: заказ уходит готовым сообщением в&nbsp;Telegram</li>
+              <li>Состав читают прямо на&nbsp;пачке: камера подъезжает и&nbsp;обводит нужное</li>
+              <li>Русский и&nbsp;узбекский, своя раскладка для&nbsp;телефона</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="show show-flip" id="w-electronix" data-work="electronix">
+          <div class="show-media">
+            <div class="show-video">
+              <video src="assets/new/electronix.mp4" poster="assets/new/electronix.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Сайт Electronix: телефон распадается на двенадцать золотых частей с суммой за каждый месяц и собирается снова"></video>
+              <button type="button" class="vid-btn" aria-label="Запустить видео"></button>
+            </div>
+            <div class="shots">
+              <button type="button" class="shot shot-phone" data-full="assets/new/electronix-phone.webp" data-cap="Electronix на телефоне" aria-label="Открыть: Electronix на телефоне"><img src="assets/new/electronix-phone.webp" alt="Electronix на телефоне" width="585" height="1266" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/electronix-calc.webp" data-cap="Расчёт на циферблате: двенадцать делений, двенадцать платежей" aria-label="Открыть: Расчёт на циферблате: двенадцать делений, двенадцать платежей"><img src="assets/new/electronix-calc-s.webp" alt="Расчёт на циферблате: двенадцать делений, двенадцать платежей" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/electronix-car.webp" data-cap="Розыгрыш машины: билеты считаются от суммы" aria-label="Открыть: Розыгрыш машины: билеты считаются от суммы"><img src="assets/new/electronix-car-s.webp" alt="Розыгрыш машины: билеты считаются от суммы" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/electronix-map.webp" data-cap="Доставка по Узбекистану" aria-label="Открыть: Доставка по Узбекистану"><img src="assets/new/electronix-map-s.webp" alt="Доставка по Узбекистану" width="640" height="400" loading="lazy" /><span class="shot-more" aria-hidden="true">ещё 2</span></button>
+              <button type="button" class="shot shot-extra" data-full="assets/new/electronix-cut.webp" data-cap="Цена, разрезанная на двенадцать частей" aria-label="Открыть: Цена, разрезанная на двенадцать частей"><img src="assets/new/electronix-cut-s.webp" alt="Цена, разрезанная на двенадцать частей" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot shot-extra" data-full="assets/new/electronix-prizes.webp" data-cap="Призы розыгрыша" aria-label="Открыть: Призы розыгрыша"><img src="assets/new/electronix-prizes-s.webp" alt="Призы розыгрыша" width="640" height="400" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="show-body">
+            <div>
+              <p class="case-meta">Клиентский проект: техника в рассрочку, Ташкент. Сайт на согласовании</p>
+              <h3>Electronix: телефон, разрезанный на&nbsp;12 платежей</h3>
+              <p class="show-text">Рассрочку 0–0–12 видно без&nbsp;объяснений: телефон распадается на&nbsp;двенадцать золотых частей, на&nbsp;каждой месяц и&nbsp;сумма, а&nbsp;потом собирается целым. Ниже расчёт на&nbsp;циферблате: выбираете модель, и&nbsp;платёж меняется сразу.</p>
+              <p class="stack">Blender, Cycles, JavaScript, без фреймворков</p>
+            </div>
+            <ul class="facts">
+              <li>Калькулятор: модель, цена и&nbsp;платёж в&nbsp;месяц</li>
+              <li>Сравнение «копить или взять сейчас» по&nbsp;вашей зарплате</li>
+              <li>Объёмная карта доставки по&nbsp;Узбекистану</li>
+              <li>Розыгрыш: шёлк падает на&nbsp;машину, билеты считаются от&nbsp;суммы покупки</li>
+              <li>Телефоны построены в&nbsp;3D по&nbsp;настоящим размерам</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="show" id="w-moxay" data-work="moxay">
+          <div class="show-media">
+            <div class="show-video">
+              <video src="assets/new/moxay.mp4" poster="assets/new/moxay.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Магазин By Moxay: банки едут по кругу, на тост намазывают крем, три банки складывают в подарочную коробку"></video>
+              <button type="button" class="vid-btn" aria-label="Запустить видео"></button>
+            </div>
+            <div class="shots">
+              <button type="button" class="shot shot-phone" data-full="assets/new/moxay-phone.webp" data-cap="By Moxay на телефоне" aria-label="Открыть: By Moxay на телефоне"><img src="assets/new/moxay-phone.webp" alt="By Moxay на телефоне" width="585" height="1266" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/moxay-toast.webp" data-cap="Тост: крем намазывают, сверху кладут ягоды и орехи" aria-label="Открыть: Тост: крем намазывают, сверху кладут ягоды и орехи"><img src="assets/new/moxay-toast-s.webp" alt="Тост: крем намазывают, сверху кладут ягоды и орехи" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/moxay-box.webp" data-cap="Подарочная коробка из трёх вкусов" aria-label="Открыть: Подарочная коробка из трёх вкусов"><img src="assets/new/moxay-box-s.webp" alt="Подарочная коробка из трёх вкусов" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/moxay-plov.webp" data-cap="Блюда на масле гхи и выбор объёма" aria-label="Открыть: Блюда на масле гхи и выбор объёма"><img src="assets/new/moxay-plov-s.webp" alt="Блюда на масле гхи и выбор объёма" width="640" height="400" loading="lazy" /><span class="shot-more" aria-hidden="true">ещё 1</span></button>
+              <button type="button" class="shot shot-extra" data-full="assets/new/moxay-honey.webp" data-cap="Мёд из Турции" aria-label="Открыть: Мёд из Турции"><img src="assets/new/moxay-honey-s.webp" alt="Мёд из Турции" width="640" height="400" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="show-body">
+            <div>
+              <p class="case-meta">Клиентский проект: кремы, масло гхи и мёд, Ташкент. Интернет-магазин на согласовании</p>
+              <h3>By Moxay: магазин, где тост намазывают пальцем</h3>
+              <p class="show-text">Банки едут по&nbsp;кругу, и&nbsp;весь экран красится в&nbsp;цвет вкуса. Ниже тост: берёте крем ножом, намазываете, кладёте ягоды, а&nbsp;сайт подбирает нужную банку для&nbsp;корзины. Три вкуса складываются в&nbsp;коробку, она закрывается и&nbsp;завязывается бантом.</p>
+              <p class="stack">Next.js, React, three.js</p>
+            </div>
+            <ul class="facts">
+              <li>Каталог, избранное, корзина и&nbsp;подарочная коробка</li>
+              <li>Рецепты, где из&nbsp;блюда сразу видно, какой продукт нужен</li>
+              <li>Раздел для&nbsp;магазинов с&nbsp;запросом оптовых цен</li>
+              <li>Заказ собирается на&nbsp;сайте и&nbsp;отправляется в&nbsp;Telegram</li>
+              <li>Узбекский и&nbsp;русский</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="show show-flip" id="w-eksportchi" data-work="eksportchi">
+          <div class="show-media">
+            <div class="show-video">
+              <video src="assets/new/eksportchi.mp4" poster="assets/new/eksportchi.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Сайт Eksportchi: флаг из ткани с узором икат, камера ныряет в нитки, иголка шьёт путь из Самарканда в Лондон"></video>
+              <button type="button" class="vid-btn" aria-label="Запустить видео"></button>
+            </div>
+            <div class="shots">
+              <button type="button" class="shot shot-phone" data-full="assets/new/eksportchi-phone.webp" data-cap="Eksportchi на телефоне" aria-label="Открыть: Eksportchi на телефоне"><img src="assets/new/eksportchi-phone.webp" alt="Eksportchi на телефоне" width="585" height="1266" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/eksportchi-map.webp" data-cap="Иголка прошивает путь из Самарканда в Лондон" aria-label="Открыть: Иголка прошивает путь из Самарканда в Лондон"><img src="assets/new/eksportchi-map-s.webp" alt="Иголка прошивает путь из Самарканда в Лондон" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/eksportchi-app.webp" data-cap="Приложение внутри Telegram" aria-label="Открыть: Приложение внутри Telegram"><img src="assets/new/eksportchi-app-s.webp" alt="Приложение внутри Telegram" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/eksportchi-list.webp" data-cap="Кто закупает такой товар: камера внутри ткани" aria-label="Открыть: Кто закупает такой товар: камера внутри ткани"><img src="assets/new/eksportchi-list-s.webp" alt="Кто закупает такой товар: камера внутри ткани" width="640" height="400" loading="lazy" /><span class="shot-more" aria-hidden="true">ещё 1</span></button>
+              <button type="button" class="shot shot-extra" data-full="assets/new/eksportchi-letter.webp" data-cap="Письмо покупателю на английском" aria-label="Открыть: Письмо покупателю на английском"><img src="assets/new/eksportchi-letter-s.webp" alt="Письмо покупателю на английском" width="640" height="400" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="show-body">
+            <div>
+              <p class="case-meta">Мой продукт: экспорт текстиля, сайт и Telegram-бот. Работает</p>
+              <h3>Eksportchi: бот ищет фабрике покупателей в&nbsp;Британии</h3>
+              <p class="show-text">Фабрика отвечает на&nbsp;двенадцать вопросов, бот подбирает британские компании и&nbsp;готовит каждой письмо на&nbsp;английском. На сайте флаг соткан узором икат, камера ныряет в&nbsp;нитки, а&nbsp;иголка прошивает путь из&nbsp;Самарканда в&nbsp;Лондон.</p>
+              <p class="stack">Cloudflare Workers, D1, Telegram Bot API, three.js, GLSL</p>
+              <div class="links"><a href="https://eksportchi.eksportchi.workers.dev/ru/" target="_blank" rel="noopener noreferrer">Открыть сайт</a><a href="https://t.me/eksportchi_bot" target="_blank" rel="noopener noreferrer">Бот в Telegram</a></div>
+            </div>
+            <ul class="facts">
+              <li>Бот и&nbsp;приложение прямо внутри Telegram</li>
+              <li>Письмо собирается из&nbsp;анкеты фабрики и&nbsp;сайта покупателя</li>
+              <li>Расчёт: сколько товар стоит в&nbsp;Британии вместе с&nbsp;пошлиной</li>
+              <li>Страница товара на&nbsp;английском: покупатель открыл, фабрика узнала</li>
+              <li>Напоминание, если на&nbsp;письмо не&nbsp;ответили</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="show" id="w-salqin" data-work="salqin">
+          <div class="show-media">
+            <div class="show-video">
+              <video src="assets/new/salqin.mp4" poster="assets/new/salqin.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="ЖК «Салкин»: камера летит от арыка через резную решётку в гостиную, потом на фасаде наступает вечер"></video>
+              <button type="button" class="vid-btn" aria-label="Запустить видео"></button>
+            </div>
+            <div class="shots">
+              <button type="button" class="shot shot-phone" data-full="assets/new/salqin-phone.webp" data-cap="«Салкин» на телефоне" aria-label="Открыть: «Салкин» на телефоне"><img src="assets/new/salqin-phone.webp" alt="«Салкин» на телефоне" width="585" height="1266" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/salqin-room.webp" data-cap="Круговой обзор гостиной, решётка закрывается кнопкой" aria-label="Открыть: Круговой обзор гостиной, решётка закрывается кнопкой"><img src="assets/new/salqin-room-s.webp" alt="Круговой обзор гостиной, решётка закрывается кнопкой" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/salqin-model.webp" data-cap="Объёмная планировка, её можно крутить" aria-label="Открыть: Объёмная планировка, её можно крутить"><img src="assets/new/salqin-model-s.webp" alt="Объёмная планировка, её можно крутить" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/salqin-flats.webp" data-cap="Выбор квартиры прямо на фасаде" aria-label="Открыть: Выбор квартиры прямо на фасаде"><img src="assets/new/salqin-flats-s.webp" alt="Выбор квартиры прямо на фасаде" width="640" height="400" loading="lazy" /><span class="shot-more" aria-hidden="true">ещё 1</span></button>
+              <button type="button" class="shot shot-extra" data-full="assets/new/salqin-ask.webp" data-cap="Запись на просмотр" aria-label="Открыть: Запись на просмотр"><img src="assets/new/salqin-ask-s.webp" alt="Запись на просмотр" width="640" height="400" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="show-body">
+            <div>
+              <p class="case-meta">Недвижимость: сайт жилого комплекса, собственный проект-концепция</p>
+              <h3>«Салкин»: сайт, в&nbsp;который можно влететь</h3>
+              <p class="show-text">Листаете, и&nbsp;камера идёт вдоль арыка, поднимается к&nbsp;третьему этажу, решётка распахивается, и&nbsp;вы&nbsp;в&nbsp;гостиной. Дом, двор и&nbsp;квартиры построены в&nbsp;3D специально для сайта.</p>
+              <p class="stack">Blender, Cycles, WebGL, JavaScript, без фреймворков</p>
+              <div class="links"><a href="https://sty-alt.github.io/salqin/" target="_blank" rel="noopener noreferrer">Открыть сайт</a><a href="https://github.com/sty-alt/sty-alt.github.io/tree/main/salqin" target="_blank" rel="noopener noreferrer">Код на GitHub</a></div>
+            </div>
+            <ul class="facts">
+              <li>Солнце тянут по&nbsp;небу с&nbsp;утра до&nbsp;ночи, тени на&nbsp;фасаде посчитаны для каждого часа</li>
+              <li>По&nbsp;гостиной можно осмотреться на&nbsp;360°: решётка открыта, закрыта, вечер</li>
+              <li>Квартиру выбирают на&nbsp;фасаде и&nbsp;крутят её объёмную планировку</li>
+              <li>Для телефона отдельный вертикальный пролёт</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="show show-flip" id="w-endo" data-work="endo">
+          <div class="show-media">
+            <div class="show-video">
+              <video src="assets/new/endo.mp4" poster="assets/new/endo.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Первый экран сайта центра эндокринологии: частицы собираются в щитовидную железу, поджелудочную, мозг и печень"></video>
+              <button type="button" class="vid-btn" aria-label="Запустить видео"></button>
+            </div>
+            <div class="shots">
+            <button type="button" class="shot shot-phone" data-full="assets/new/endo-phone.webp" data-cap="Центр эндокринологии на телефоне" aria-label="Открыть: Центр эндокринологии на телефоне"><img src="assets/new/endo-phone.webp" alt="Центр эндокринологии на телефоне" width="585" height="1266" loading="lazy" /></button>
+            <button type="button" class="shot" data-full="assets/new/endo-map.webp" data-cap="Объёмная карта филиалов" aria-label="Открыть: Объёмная карта филиалов"><img src="assets/new/endo-map-s.webp" alt="Объёмная карта филиалов" width="640" height="400" loading="lazy" /></button>
+            <button type="button" class="shot" data-full="assets/new/endo-glands.webp" data-cap="Анатомическая фигура: органы и отделения" aria-label="Открыть: Анатомическая фигура: органы и отделения"><img src="assets/new/endo-glands-s.webp" alt="Анатомическая фигура: органы и отделения" width="640" height="400" loading="lazy" /></button>
+            <button type="button" class="shot" data-full="assets/new/endo-history.webp" data-cap="История центра: портрет собирается из пыли" aria-label="Открыть: История центра: портрет собирается из пыли"><img src="assets/new/endo-history-s.webp" alt="История центра: портрет собирается из пыли" width="640" height="400" loading="lazy" /><span class="shot-more" aria-hidden="true">ещё 3</span></button>
+            <button type="button" class="shot shot-extra" data-full="assets/new/endo-deps.webp" data-cap="Отделения с рисованными иконками" aria-label="Открыть: Отделения с рисованными иконками"><img src="assets/new/endo-deps-s.webp" alt="Отделения с рисованными иконками" width="640" height="400" loading="lazy" /></button>
+            <button type="button" class="shot shot-extra" data-full="assets/new/endo-journey.webp" data-cap="Путь пациента от записи до результата" aria-label="Открыть: Путь пациента от записи до результата"><img src="assets/new/endo-journey-s.webp" alt="Путь пациента от записи до результата" width="640" height="400" loading="lazy" /></button>
+            <button type="button" class="shot shot-extra" data-full="assets/new/endo-prices.webp" data-cap="Цены на анализы и личный кабинет" aria-label="Открыть: Цены на анализы и личный кабинет"><img src="assets/new/endo-prices-s.webp" alt="Цены на анализы и личный кабинет" width="640" height="400" loading="lazy" /></button>
+            </div>
+          </div>
+          <div class="show-body">
+            <div>
+              <p class="case-meta">Клиентский проект: республиканский центр эндокринологии, Ташкент. Новый дизайн, демо</p>
+              <h3>Центр эндокринологии: выбираете, что беспокоит, и&nbsp;орган собирается из&nbsp;частиц</h3>
+              <p class="show-text">Большой медицинский сайт, где пациент быстро находит врача, цену и&nbsp;время приёма. На&nbsp;первом экране шесть органов: нажимаете на&nbsp;свой, он&nbsp;складывается из&nbsp;частиц, а&nbsp;рядом сразу отделение, врач и&nbsp;цена. Внутри больше 150&nbsp;страниц.</p>
+              <p class="stack">JavaScript, three.js, WebGL, Lenis, Python</p>
+            </div>
+            <ul class="facts">
+              <li>Анатомическая фигура: нажимаете на&nbsp;орган и&nbsp;видите отделения, которые его лечат</li>
+              <li>18&nbsp;отделений, врачи, прейскурант с&nbsp;поиском и&nbsp;14&nbsp;филиалов на&nbsp;объёмной карте: адрес, вид со&nbsp;спутника и&nbsp;панорама улицы</li>
+              <li>Запись на&nbsp;приём по&nbsp;шагам с&nbsp;отправкой в&nbsp;WhatsApp</li>
+              <li>Поиск по&nbsp;всему сайту, узбекский и&nbsp;русский, режим для слабовидящих</li>
+              <li>Внутренние страницы собирает генератор из&nbsp;материалов старого сайта</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="show" id="w-caae" data-work="caae">
           <div class="show-media">
             <div class="show-video">
               <video src="assets/new/caae.mp4" poster="assets/new/caae.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Первый экран сайта CAAE: частицы собираются в стеклянную щитовидную железу"></video>
@@ -127,40 +321,38 @@
           </div>
         </article>
 
-        <article class="show show-flip" data-work="endo">
+        <article class="show show-flip" id="w-steps" data-work="steps">
           <div class="show-media">
             <div class="show-video">
-              <video src="assets/new/endo.mp4" poster="assets/new/endo.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Первый экран сайта центра эндокринологии: частицы собираются в щитовидную железу, поджелудочную, мозг и печень"></video>
+              <video src="assets/new/steps.mp4" poster="assets/new/steps.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Первый экран Steps: образы едут по кругу, справа вещи выбранного образа"></video>
               <button type="button" class="vid-btn" aria-label="Запустить видео"></button>
             </div>
             <div class="shots">
-            <button type="button" class="shot shot-phone" data-full="assets/new/endo-phone.webp" data-cap="Центр эндокринологии на телефоне" aria-label="Открыть: Центр эндокринологии на телефоне"><img src="assets/new/endo-phone.webp" alt="Центр эндокринологии на телефоне" width="585" height="1266" loading="lazy" /></button>
-            <button type="button" class="shot" data-full="assets/new/endo-map.webp" data-cap="Объёмная карта филиалов" aria-label="Открыть: Объёмная карта филиалов"><img src="assets/new/endo-map-s.webp" alt="Объёмная карта филиалов" width="640" height="400" loading="lazy" /></button>
-            <button type="button" class="shot" data-full="assets/new/endo-glands.webp" data-cap="Анатомическая фигура: органы и отделения" aria-label="Открыть: Анатомическая фигура: органы и отделения"><img src="assets/new/endo-glands-s.webp" alt="Анатомическая фигура: органы и отделения" width="640" height="400" loading="lazy" /></button>
-            <button type="button" class="shot" data-full="assets/new/endo-history.webp" data-cap="История центра: портрет собирается из пыли" aria-label="Открыть: История центра: портрет собирается из пыли"><img src="assets/new/endo-history-s.webp" alt="История центра: портрет собирается из пыли" width="640" height="400" loading="lazy" /><span class="shot-more" aria-hidden="true">ещё 3</span></button>
-            <button type="button" class="shot shot-extra" data-full="assets/new/endo-deps.webp" data-cap="Отделения с рисованными иконками" aria-label="Открыть: Отделения с рисованными иконками"><img src="assets/new/endo-deps-s.webp" alt="Отделения с рисованными иконками" width="640" height="400" loading="lazy" /></button>
-            <button type="button" class="shot shot-extra" data-full="assets/new/endo-journey.webp" data-cap="Путь пациента от записи до результата" aria-label="Открыть: Путь пациента от записи до результата"><img src="assets/new/endo-journey-s.webp" alt="Путь пациента от записи до результата" width="640" height="400" loading="lazy" /></button>
-            <button type="button" class="shot shot-extra" data-full="assets/new/endo-prices.webp" data-cap="Цены на анализы и личный кабинет" aria-label="Открыть: Цены на анализы и личный кабинет"><img src="assets/new/endo-prices-s.webp" alt="Цены на анализы и личный кабинет" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot shot-phone" data-full="assets/new/steps-phone.webp" data-cap="Steps на телефоне" aria-label="Открыть: Steps на телефоне"><img src="assets/new/steps-phone.webp" alt="Steps на телефоне" width="585" height="1266" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/steps-cats.webp" data-cap="Популярные категории" aria-label="Открыть: Популярные категории"><img src="assets/new/steps-cats-s.webp" alt="Популярные категории" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/steps-new.webp" data-cap="Новые поступления" aria-label="Открыть: Новые поступления"><img src="assets/new/steps-new-s.webp" alt="Новые поступления" width="640" height="400" loading="lazy" /></button>
+              <button type="button" class="shot" data-full="assets/new/steps-boutique.webp" data-cap="Бутик: адрес, часы и карта" aria-label="Открыть: Бутик: адрес, часы и карта"><img src="assets/new/steps-boutique-s.webp" alt="Бутик: адрес, часы и карта" width="640" height="400" loading="lazy" /><span class="shot-more" aria-hidden="true">ещё 1</span></button>
+              <button type="button" class="shot shot-extra" data-full="assets/new/steps-sale.webp" data-cap="Большие скидки" aria-label="Открыть: Большие скидки"><img src="assets/new/steps-sale-s.webp" alt="Большие скидки" width="640" height="400" loading="lazy" /></button>
             </div>
           </div>
           <div class="show-body">
             <div>
-              <p class="case-meta">Клиентский проект: республиканский центр эндокринологии, Ташкент. Новый дизайн, демо</p>
-              <h3>Центр эндокринологии: выбираете, что беспокоит, и&nbsp;орган собирается из&nbsp;частиц</h3>
-              <p class="show-text">Большой медицинский сайт, где пациент быстро находит врача, цену и&nbsp;время приёма. На&nbsp;первом экране шесть органов: нажимаете на&nbsp;свой, он&nbsp;складывается из&nbsp;частиц, а&nbsp;рядом сразу отделение, врач и&nbsp;цена. Внутри больше 150&nbsp;страниц.</p>
-              <p class="stack">JavaScript, three.js, WebGL, Lenis, Python</p>
+              <p class="case-meta">Интернет-магазин мужской одежды, Ташкент</p>
+              <h3>Steps: примерочная, где образы едут по&nbsp;кругу</h3>
+              <p class="show-text">Вместо обычного баннера покупатель крутит круг из&nbsp;двенадцати образов. Справа сразу видны вещи и&nbsp;цены, весь образ кладётся в&nbsp;корзину одной кнопкой.</p>
+              <div class="links"><a href="https://stepspremium.uz/" target="_blank" rel="noopener noreferrer">stepspremium.uz</a></div>
             </div>
             <ul class="facts">
-              <li>Анатомическая фигура: нажимаете на&nbsp;орган и&nbsp;видите отделения, которые его лечат</li>
-              <li>18&nbsp;отделений, врачи, прейскурант с&nbsp;поиском и&nbsp;14&nbsp;филиалов на&nbsp;объёмной карте</li>
-              <li>Запись на&nbsp;приём по&nbsp;шагам с&nbsp;отправкой в&nbsp;WhatsApp</li>
-              <li>Поиск по&nbsp;всему сайту, узбекский и&nbsp;русский, режим для слабовидящих</li>
-              <li>Внутренние страницы собирает генератор из&nbsp;материалов старого сайта</li>
+              <li>Каталог, новинки, скидки и&nbsp;категории</li>
+              <li>Поиск, избранное, корзина и&nbsp;личный кабинет</li>
+              <li>Узбекский, русский и&nbsp;английский</li>
+              <li>Отдельная раскладка для телефона с&nbsp;нижним меню</li>
+              <li>Бутик с&nbsp;картой и&nbsp;маршрутом в&nbsp;Yandex, 2GIS и&nbsp;Google</li>
             </ul>
           </div>
         </article>
 
-        <article class="show" data-work="vayvoo">
+        <article class="show" id="w-vayvoo" data-work="vayvoo">
           <div class="show-media">
             <div class="show-video">
               <video src="assets/new/vayvoo.mp4" poster="assets/new/vayvoo.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Первый экран магазина Vayvoo Kidzz: карусель образов, снег и тигр в новогодней шапке"></video>
@@ -190,7 +382,7 @@
           </div>
         </article>
 
-        <article class="show show-flip" data-work="vippi">
+        <article class="show show-flip" id="w-vippi" data-work="vippi">
           <div class="show-media">
             <div class="show-video">
               <video src="assets/new/vippi.mp4" poster="assets/new/vippi.webp" width="1200" height="674" muted loop playsinline preload="none" aria-label="Первый экран vippi.uz: большой 3D-глаз с бирюзовой радужкой"></video>
@@ -467,9 +659,14 @@
           </div>
         </div>
         <ol class="work-list" id="work-list">
-          <li data-kind="web"><h3><a href="#new">CAAE</a></h3><p>Сайт Центральноазиатской ассоциации эндокринологов: членство, конгресс, тезисы, журнал.</p><span class="w-stack">React 19, Express, WebGL 2</span><span class="w-link">новое</span></li>
-          <li data-kind="web"><h3><a href="#new">Центр эндокринологии</a></h3><p>Новый дизайн медицинского сайта: 3D-сцена, отделения, врачи, цены и&nbsp;запись на&nbsp;приём.</p><span class="w-stack">JavaScript, three.js, Python</span><span class="w-link">новое</span></li>
-          <li data-kind="web"><h3><a href="#new">Vayvoo Kidzz</a></h3><p>Демо магазина детской одежды: каталог, подбор по&nbsp;росту, корзина в&nbsp;Telegram.</p><span class="w-stack">HTML, CSS, JavaScript</span><span class="w-link">новое</span></li>
+          <li data-kind="web"><h3><a href="#w-hunters">Hunter’s</a></h3><p>Мясные снеки: 3D-пачка, кухня по&nbsp;прокрутке, четыре вкуса и&nbsp;сборщик коробки.</p><span class="w-stack">three.js, Blender</span><span class="w-link">новое</span></li>
+          <li data-kind="web"><h3><a href="#w-electronix">Electronix</a></h3><p>Техника в&nbsp;рассрочку: телефон из&nbsp;двенадцати платежей, расчёт, карта доставки, розыгрыш.</p><span class="w-stack">Blender, JavaScript</span><span class="w-link">новое</span></li>
+          <li data-kind="web"><h3><a href="#w-moxay">By Moxay</a></h3><p>Интернет-магазин кремов, гхи и&nbsp;мёда: тост, который намазывают сами, рецепты, подарочная коробка.</p><span class="w-stack">Next.js, three.js</span><span class="w-link">новое</span></li>
+          <li data-kind="web"><h3><a href="https://stepspremium.uz/" target="_blank" rel="noopener noreferrer">Steps</a></h3><p>Интернет-магазин мужской одежды: примерочная с&nbsp;образами, каталог, корзина, три языка.</p><span class="w-stack">магазин, каталог, корзина</span><span class="w-link">сайт</span></li>
+          <li data-kind="web"><h3><a href="https://sty-alt.github.io/salqin/" target="_blank" rel="noopener noreferrer">ЖК «Салкин»</a></h3><p>Недвижимость: 3D-пролёт в&nbsp;квартиру, солнце по&nbsp;часам, обзор 360° и&nbsp;объёмные планировки. Концепция.</p><span class="w-stack">Blender, WebGL</span><span class="w-link">сайт</span></li>
+          <li data-kind="web"><h3><a href="#w-caae">CAAE</a></h3><p>Сайт Центральноазиатской ассоциации эндокринологов: членство, конгресс, тезисы, журнал.</p><span class="w-stack">React 19, Express, WebGL 2</span><span class="w-link">новое</span></li>
+          <li data-kind="web"><h3><a href="#w-endo">Центр эндокринологии</a></h3><p>Новый дизайн медицинского сайта: 3D-сцена, отделения, врачи, цены и&nbsp;запись на&nbsp;приём.</p><span class="w-stack">JavaScript, three.js, Python</span><span class="w-link">новое</span></li>
+          <li data-kind="web"><h3><a href="#w-vayvoo">Vayvoo Kidzz</a></h3><p>Демо магазина детской одежды: каталог, подбор по&nbsp;росту, корзина в&nbsp;Telegram.</p><span class="w-stack">HTML, CSS, JavaScript</span><span class="w-link">новое</span></li>
           <li data-kind="web"><h3><a href="https://vippi.uz/" target="_blank" rel="noopener noreferrer">vippi.uz</a></h3><p>Сайт агентства: новый 3D-визуал, SEO и&nbsp;блог на&nbsp;русском и&nbsp;узбекском.</p><span class="w-stack">JavaScript, GSAP, Python</span><span class="w-link">сайт</span></li>
           <li data-kind="web"><h3>ZAFARAN</h3><p>Сайт ресторана высокой кухни: бронирование столиков, AI-консьерж, админ-панель и уведомления в Telegram.</p><span class="w-stack">Next.js 16, Tailwind</span><span class="w-link">демо</span></li>
           <li data-kind="web"><h3>Aura Dental</h3><p>Сайт стоматологической клиники с записью на приём, админкой и заявками в Telegram.</p><span class="w-stack">Next.js, Framer Motion, Zod</span><span class="w-link">демо</span></li>
@@ -477,13 +674,15 @@
           <li data-kind="web"><h3>VELOCE Auto Atelier</h3><p>Сайт автосервиса и детейлинг-студии с 3D-моделью автомобиля.</p><span class="w-stack">Next.js, Three.js</span><span class="w-link">демо</span></li>
           <li data-kind="web"><h3>AURA DE BEAUTÉ</h3><p>Сайт салона красоты: услуги, мастера и запись.</p><span class="w-stack">React 19, Vite, Tailwind 4</span><span class="w-link">демо</span></li>
           <li data-kind="web"><h3>NexoTyan</h3><p>Платформа аниме-сообщества: каталог, списки, социальные функции. В разработке.</p><span class="w-stack">Next.js, PostgreSQL, better-auth</span><span class="w-link">в работе</span></li>
+          <li data-kind="bot"><h3><a href="https://eksportchi.eksportchi.workers.dev/ru/" target="_blank" rel="noopener noreferrer">Eksportchi</a></h3><p>Бот и&nbsp;приложение в&nbsp;Telegram: находит текстильной фабрике покупателей в&nbsp;Британии и&nbsp;готовит письма на&nbsp;английском.</p><span class="w-stack">Cloudflare Workers, D1, three.js</span><span class="w-link">сайт</span></li>
+          <li data-kind="bot"><h3>Живой показ для гостей</h3><p>Телевизор в&nbsp;офисе агентства VIPPI: гость называет своё дело, ассистент отвечает голосом и&nbsp;придумывает для&nbsp;него идеи роликов.</p><span class="w-stack">Claude, Soniox, WebGL</span><span class="w-link">работа</span></li>
           <li data-kind="bot"><h3><a href="https://github.com/sty-alt/ecomdev-payments" target="_blank" rel="noopener noreferrer">Учёт оплат учебного центра</a></h3><p>REST API учеников и оплат, отчёт «должники за месяц», страница для телефона и Telegram-бот. Тестовое задание с CI.</p><span class="w-stack">Fastify 5, Zod, SQLite, grammY, Vitest</span><span class="w-link">GitHub</span></li>
           <li data-kind="bot"><h3><a href="https://github.com/sty-alt/NexodaMM" target="_blank" rel="noopener noreferrer">NexodaMM</a></h3><p>Telegram-бот онлайн-записи: услуга, мастер, время, напоминания. Владелец ведёт расписание и рассылки прямо в чате.</p><span class="w-stack">Python, aiogram 3, SQLite</span><span class="w-link">GitHub</span></li>
           <li data-kind="bot"><h3><a href="https://github.com/sty-alt/ai-sales-agent" target="_blank" rel="noopener noreferrer">AI Sales Agent</a></h3><p>Telegram-бот для продаж: клиенты и заявки, черновики сообщений через Claude, статистика.</p><span class="w-stack">Python, SQLAlchemy, Claude API</span><span class="w-link">GitHub</span></li>
           <li data-kind="bot"><h3>Jarvis</h3><p>Голосовой ИИ-ассистент агентства VIPPI: инструменты, действия в&nbsp;CRM, документы и&nbsp;Telegram.</p><span class="w-stack">Node.js, Claude, Gemini, PostgreSQL</span><span class="w-link">работа</span></li>
           <li data-kind="bot"><h3>MCP-сервер CRM</h3><p>Даёт ИИ-агентам доступ к&nbsp;CRM и&nbsp;колл-центру с&nbsp;правами конкретного сотрудника.</p><span class="w-stack">MCP, Node.js, OAuth</span><span class="w-link">работа</span></li>
           <li data-kind="bot"><h3>Бот заявок из рекламы</h3><p>Забирает заявки из&nbsp;форм Meta и&nbsp;сразу присылает карточку в&nbsp;Telegram-группу.</p><span class="w-stack">Node.js, Meta API, Telegram Bot API</span><span class="w-link">работа</span></li>
-          <li data-kind="bot"><h3>Голосовой учёт расходов</h3><p>Говорите боту, на&nbsp;что потратили, а&nbsp;он записывает сумму в&nbsp;нужную строку Google Таблицы.</p><span class="w-stack">Apps Script, Gemini, Telegram</span><span class="w-link">приватно</span></li>
+          <li data-kind="bot"><h3><a href="assets/new/bot-rashodov.mp4" target="_blank" rel="noopener noreferrer">Голосовой учёт расходов</a></h3><p>Говорите боту, на&nbsp;что потратили, а&nbsp;он записывает сумму в&nbsp;нужную строку Google Таблицы.</p><span class="w-stack">Apps Script, Gemini, Telegram</span><span class="w-link">видео</span></li>
           <li data-kind="bot"><h3>HR-бот</h3><p>Telegram-бот найма: вакансии, анкета кандидата, заявки команде.</p><span class="w-stack">Telegram Bot API, PostgreSQL</span><span class="w-link">работа</span></li>
           <li data-kind="bot"><h3>Агент аниме-новостей</h3><p>Собирает новости из RSS, анализирует их через Gemini и публикует посты в Telegram-канал.</p><span class="w-stack">Python, Gemini, Docker</span><span class="w-link">приватно</span></li>
           <li data-kind="qa"><h3>ShopIQ</h3><p>Демо-магазин и автотесты к нему: интерфейс, API и проверки базы данных, отчёты о двух найденных багах, тест-план.</p><span class="w-stack">Playwright, TypeScript, Express, GitHub Actions</span><span class="w-link">приватно</span></li>

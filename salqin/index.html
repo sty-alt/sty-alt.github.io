@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЖК «Салкин» — дом, в котором летом прохладно</title>
+<meta name="description" content="Пролетите от арыка до гостиной, проведите солнце по фасаду, осмотритесь в комнате и выберите квартиру. Проект-концепция жилого дома.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#10241f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310241f'/%3E%3Cpath d='M16 5l4 7 7 4-7 4-4 7-4-7-7-4 7-4z' fill='none' stroke='%23e9b07a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/fly.webp" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="img/flyp.webp" media="(max-aspect-ratio:1/1)"><link rel="stylesheet" href="site.css?v=2">
+</head>
+<body>
+<header class="top" id="head"><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l4.600 8.400L29 16l-8.400 4.600L16 29l-4.600-8.400L3 16l8.400-4.600z"/></svg>Салкин</a>
+<nav aria-label="Разделы"><a href="#day">Солнце</a><a href="#inside">Комната</a><a href="#flats">Квартиры</a><a href="#pay">Рассрочка</a></nav><a class="top-cta" href="#ask">На&nbsp;просмотр</a></header>
+<main>
+<section class="flight" id="top" aria-label="Пролёт от двора до гостиной">
+  <div class="stage"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/flyp.webp"><img class="poster" decoding="async" src="img/fly.webp" alt="Кирпичный дом с терракотовыми решётками, арык и бассейн во дворе" fetchpriority="high"></picture><canvas id="fly" aria-hidden="true"></canvas>
+    <div class="cap first" data-a="-1" data-b=".115"><h1>Дом, в&nbsp;котором летом прохладно</h1><p>«Салкин» по-узбекски «прохладный». Листайте: от&nbsp;арыка поднимемся к&nbsp;лоджии и&nbsp;зайдём в&nbsp;гостиную.</p></div>
+    <div class="cap" data-a=".17" data-b=".31"><h2>Вода приходит прямо к&nbsp;дому</h2><p>Арык впадает в&nbsp;зеркало бассейна под окнами.</p></div>
+    <div class="cap right" data-a=".37" data-b=".50"><h2>У&nbsp;каждой лоджии своя панджара</h2><p>Резные створки сдвигают и&nbsp;распахивают вручную.</p></div>
+    <div class="cap" data-a=".55" data-b=".655"><h2>Полтора метра тени до&nbsp;стекла</h2><p>Высокое летнее солнце не&nbsp;достаёт до&nbsp;окна.</p></div>
+    <div class="cap last" data-a=".90" data-b="2"><h2>Закрыли решётку, и&nbsp;солнце стало узором</h2><a class="btn" href="#flats">Выбрать квартиру</a></div>
+    <div class="rail" aria-hidden="true"><i id="rail"></i></div>
+  </div>
+</section>
+
+<section class="day" id="day"><div class="day-in" id="dayin"><img class="poster" decoding="async" src="img/day.webp" alt="Фасад дома: тень ложится в глубину лоджий" loading="lazy"><canvas id="sun" aria-hidden="true"></canvas>
+  <div class="day-top"><h2>Проведите солнце по&nbsp;небу</h2><p id="note" aria-live="polite"></p></div>
+  <div class="arc"><svg viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 140Q500 -110 1000 140" vector-effect="non-scaling-stroke"/></svg><b id="ball"><output id="time" for="hour">11:48</output></b><label class="sr" for="hour">Время суток</label><input type="range" id="hour" min="0" max="36" step="1" value="12"></div>
+</div></section>
+
+<section class="inside" id="inside"><canvas id="pano" tabindex="0" role="img" aria-label="Гостиная на третьем этаже, круговой обзор. Стрелки поворачивают взгляд."></canvas>
+  <div class="in-text"><h2>Осмотритесь в&nbsp;гостиной</h2><p id="hint">Тяните картинку, чтобы повернуться.</p></div>
+  <div class="seg" role="group" aria-label="Состояние комнаты" id="states"><button type="button" data-s="open" aria-pressed="false">Решётка открыта</button><button type="button" data-s="closed" aria-pressed="true">Закрыта</button><button type="button" data-s="night" aria-pressed="false">Вечер</button></div>
+</section>
+
+<section class="flats" id="flats">
+  <div class="flats-head"><h2>Выберите лоджии на&nbsp;фасаде</h2>
+  <div class="filters"><div role="group" aria-label="Комнаты" id="rooms"><button type="button" data-r="0" aria-pressed="true">Все</button><button type="button" data-r="1" aria-pressed="false">1&nbsp;комната</button><button type="button" data-r="2" aria-pressed="false">2&nbsp;комнаты</button><button type="button" data-r="3" aria-pressed="false">3&nbsp;комнаты</button></div>
+  <label>до <b id="maxv"></b><input type="range" id="max" min="700" max="1700" step="50" value="1700"></label><p class="count" id="count" aria-live="polite"></p></div></div>
+  <div class="face" id="facebox"><div class="face-in"><img src="img/facade.webp" alt="Фасад дома с лоджиями" width="1920" height="1080" loading="lazy"><svg id="face" viewBox="0 0 1920 1080" role="group" aria-label="Квартиры на фасаде"></svg></div></div>
+  <aside class="tip" id="tip" aria-live="polite"></aside>
+  </section>
+<section class="model" id="model"><div class="turn" id="turn"><canvas id="doll" width="1100" height="880" tabindex="0" role="img" aria-label="Объёмная планировка, поворачивается стрелками"></canvas><p>Поверните квартиру</p></div>
+  <article class="flat" id="flat" aria-live="polite"></article></section>
+
+<section class="pay" id="pay"><div><h2>Рассрочка без банка</h2><p class="lead" id="payfor"></p>
+  <label>Первый взнос <b id="pv"></b><input type="range" id="p" min="20" max="80" step="5" value="30"></label>
+  <label>Срок <b id="mv"></b><input type="range" id="m" min="6" max="36" step="3" value="24"></label></div>
+  <div class="sum"><span>В месяц</span><strong id="month"></strong><dl><div><dt>Первый взнос</dt><dd id="first"></dd></div><div><dt>Остаток</dt><dd id="rest"></dd></div><div><dt>Цена квартиры</dt><dd id="price"></dd></div></dl></div>
+</section>
+
+<section class="ask" id="ask"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/night-m.webp"><img src="img/night.webp" alt="" loading="lazy"></picture><form id="form" novalidate><h2>Приходите посмотреть в&nbsp;полдень</h2><p>В&nbsp;самую жару разница видна лучше всего.</p>
+  <label>Имя<input name="name" autocomplete="off" required></label><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+998" required></label>
+  <label>Когда удобно<select name="when"><option>Сегодня в 13:00</option><option>Завтра в 13:00</option><option>В субботу в 13:00</option></select></label>
+  <p class="err" id="err" role="alert"></p><button class="btn" type="submit">Собрать заявку</button><output class="done" id="done"></output></form></section>
+</main>
+<footer><b>Салкин</b><p>Проект-концепция: дом, квартиры и&nbsp;цены вымышлены, продажи не&nbsp;ведутся. Заявки никуда не&nbsp;отправляются.</p><a href="#top">Наверх</a></footer>
+<script type="module" src="site.js?v=3"></script>
+</body></html>
